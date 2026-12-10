@@ -18,15 +18,22 @@ exports.create = async (req, res) => {
   });
   if (duplicate) throw new AppError('You already have an open request for this service', 409);
 
-  const request = await Request.create({
-    service: service._id,
-    customer: req.user._id,
-    provider: service.provider,
-    serviceSnapshot: { title: service.title, price: service.price, priceUnit: service.priceUnit },
-    message,
-    preferredDate,
-    statusHistory: [{ status: 'pending', changedBy: req.user._id }],
-  });
+  let request;
+  try {
+    request = await Request.create({
+      service: service._id,
+      customer: req.user._id,
+      provider: service.provider,
+      serviceSnapshot: { title: service.title, price: service.price, priceUnit: service.priceUnit },
+      message,
+      preferredDate,
+      statusHistory: [{ status: 'pending', changedBy: req.user._id }],
+    });
+  } catch (err) {
+    // A simultaneous request won the race and hit the partial unique index.
+    if (err.code === 11000) throw new AppError('You already have an open request for this service', 409);
+    throw err;
+  }
   res.status(201).json({ success: true, data: { request } });
 };
 

@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { STATUSES } = require('../utils/requestStatus');
+const { STATUSES, OPEN_STATUSES } = require('../utils/requestStatus');
 
 const historySchema = new mongoose.Schema(
   {
@@ -35,5 +35,9 @@ const requestSchema = new mongoose.Schema(
 requestSchema.index({ customer: 1, createdAt: -1 });
 requestSchema.index({ provider: 1, status: 1, createdAt: -1 });
 requestSchema.index({ service: 1, customer: 1, status: 1 });
+requestSchema.index(
+  { service: 1, customer: 1 },
+  { unique: true, partialFilterExpression: { status: { $in: OPEN_STATUSES } } }
+);
 
 module.exports = mongoose.model('Request', requestSchema);

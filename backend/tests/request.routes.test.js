@@ -65,6 +65,17 @@ test('POST /requests: providers 403; inactive service 404; duplicate open reques
   assert.strictEqual((await json(srv.baseUrl, '/api/v1/requests', { method: 'POST', body, cookie })).status, 409);
 });
 
+test('POST /requests: duplicate-key race on create returns the same 409 as the pre-check', async () => {
+  const { cookie } = await login('customer');
+  test.mock.method(Service, 'findById', async () => ({ _id: sid, isActive: true, provider: 'p', title: 't', price: 1, priceUnit: 'fixed' }));
+  test.mock.method(Request, 'exists', async () => null);
+  test.mock.method(Request, 'create', async () => { throw Object.assign(new Error('E11000 duplicate key error'), { code: 11000 }); });
+  const r = await json(srv.baseUrl, '/api/v1/requests', { method: 'POST', body: { service: sid, message: 'I need a logo for my cafe' }, cookie });
+  assert.strictEqual(r.status, 409);
+  assert.strictEqual(r.body.success, false);
+  assert.strictEqual(r.body.message, 'You already have an open request for this service');
+});
+
 test('GET /requests/mine only queries the logged-in customer; /incoming the provider', async () => {
   const c = await login('customer');
   const find = test.mock.method(Request, 'find', () => chain([]));
