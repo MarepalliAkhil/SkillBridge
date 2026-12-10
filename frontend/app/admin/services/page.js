@@ -52,7 +52,7 @@ export default function AdminServicesPage() {
             <AdminTable columns={['Title', 'Provider', 'Category', 'Price', 'Status', '']}>
               {services.map((s) => (
                 <tr key={s._id}>
-                  <td className="px-4 py-3 font-medium"><Link className="hover:text-indigo-600" href={`/services/${s._id}`}>{s.title}</Link></td>
+                  <td className="px-4 py-3 font-medium"><Link className="hover:text-neutral-900" href={`/services/${s._id}`}>{s.title}</Link></td>
                   <td className="px-4 py-3">{s.provider?.name}</td>
                   <td className="px-4 py-3">{s.category?.name}</td>
                   <td className="px-4 py-3">{formatPrice(s.price, s.priceUnit)}</td>

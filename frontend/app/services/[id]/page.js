@@ -20,13 +20,13 @@ function Reviews({ serviceId }) {
           <>
             <ul className="space-y-3">
               {data.data.reviews.map((r) => (
-                <li key={r._id} className="rounded-lg border border-slate-200 bg-white p-4">
+                <li key={r._id} className="glass rounded-xl p-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium">{r.customer?.name || 'Customer'}</span>
-                    <span className="text-xs text-slate-500">{formatDate(r.createdAt)}</span>
+                    <span className="text-xs text-neutral-500">{formatDate(r.createdAt)}</span>
                   </div>
                   <Stars value={r.rating} />
-                  {r.comment && <p className="mt-1 text-sm text-slate-700">{r.comment}</p>}
+                  {r.comment && <p className="mt-1 text-sm text-neutral-700">{r.comment}</p>}
                 </li>
               ))}
             </ul>
@@ -53,7 +53,7 @@ export default function ServiceDetailPage() {
           <div className="space-y-6">
             <div>
               <div className="mb-2 flex flex-wrap items-center gap-2">
-                {service.category && <Badge tone="indigo">{service.category.name}</Badge>}
+                {service.category && <Badge tone="dark">{service.category.name}</Badge>}
                 {!service.isActive && <Badge tone="slate">Inactive (only you can see this)</Badge>}
               </div>
               <h1 className="text-3xl font-bold tracking-tight">{service.title}</h1>
@@ -63,30 +63,30 @@ export default function ServiceDetailPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={service.imageUrl} alt={service.title} className="max-h-80 w-full rounded-lg object-cover" />
             )}
-            <p className="whitespace-pre-line text-slate-700">{service.description}</p>
+            <p className="whitespace-pre-line text-neutral-700">{service.description}</p>
             <Card>
               <h2 className="font-semibold">About the provider</h2>
               <p className="mt-1 text-sm">{service.provider?.name}</p>
-              {service.provider?.providerProfile?.bio && <p className="mt-1 text-sm text-slate-600">{service.provider.providerProfile.bio}</p>}
-              {service.provider?.providerProfile?.location && <p className="mt-1 text-xs text-slate-500">Based in {service.provider.providerProfile.location}</p>}
+              {service.provider?.providerProfile?.bio && <p className="mt-1 text-sm text-neutral-600">{service.provider.providerProfile.bio}</p>}
+              {service.provider?.providerProfile?.location && <p className="mt-1 text-xs text-neutral-500">Based in {service.provider.providerProfile.location}</p>}
             </Card>
             <Reviews serviceId={id} />
           </div>
 
           <aside className="self-start">
             <Card>
-              <p className="text-2xl font-bold text-indigo-700">{formatPrice(service.price, service.priceUnit)}</p>
-              <p className="mb-4 text-sm text-slate-500">{service.location}</p>
+              <p className="text-2xl font-bold text-neutral-800">{formatPrice(service.price, service.priceUnit)}</p>
+              <p className="mb-4 text-sm text-neutral-500">{service.location}</p>
               {!user && (
                 <p className="text-sm">
-                  <Link href={`/login?next=/services/${id}`} className="text-indigo-600 hover:underline">Log in</Link> or{' '}
-                  <Link href="/register" className="text-indigo-600 hover:underline">sign up</Link> as a customer to request this service.
+                  <Link href={`/login?next=/services/${id}`} className="text-neutral-900 hover:underline">Log in</Link> or{' '}
+                  <Link href="/register" className="text-neutral-900 hover:underline">sign up</Link> as a customer to request this service.
                 </p>
               )}
               {user?.role === 'customer' && service.isActive && <RequestForm serviceId={id} />}
-              {user?.role === 'customer' && !service.isActive && <p className="text-sm text-slate-500">This service is not accepting requests.</p>}
+              {user?.role === 'customer' && !service.isActive && <p className="text-sm text-neutral-500">This service is not accepting requests.</p>}
               {user && user.role !== 'customer' && (
-                <p className="text-sm text-slate-500">Only customers can request services.</p>
+                <p className="text-sm text-neutral-500">Only customers can request services.</p>
               )}
             </Card>
           </aside>

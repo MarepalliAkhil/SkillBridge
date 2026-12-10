@@ -7,8 +7,8 @@ import { useFetch } from '@/lib/useFetch';
 function Stat({ label, value }) {
   return (
     <Card>
-      <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-3xl font-bold text-slate-900">{value}</p>
+      <p className="text-sm text-neutral-500">{label}</p>
+      <p className="mt-1 text-3xl font-bold text-neutral-900">{value}</p>
     </Card>
   );
 }

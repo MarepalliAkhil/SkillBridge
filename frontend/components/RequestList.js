@@ -33,13 +33,13 @@ export default function RequestList({ endpoint, counterpart, emptyMessage }) {
             <ul className="space-y-3">
               {requests.map((r) => (
                 <li key={r._id}>
-                  <Link href={`/requests/${r._id}`} className="block rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:border-indigo-300">
+                  <Link href={`/requests/${r._id}`} className="glass block rounded-xl p-4 transition hover:bg-white/75 hover:shadow-lg">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-medium">{r.serviceSnapshot.title}</span>
                       <StatusBadge status={r.status} />
                     </div>
-                    <p className="mt-1 line-clamp-1 text-sm text-slate-600">{r.message}</p>
-                    <p className="mt-2 text-xs text-slate-500">
+                    <p className="mt-1 line-clamp-1 text-sm text-neutral-600">{r.message}</p>
+                    <p className="mt-2 text-xs text-neutral-500">
                       {counterpart}: {(counterpart === 'Provider' ? r.provider?.name : r.customer?.name) || 'Unknown'} &middot;{' '}
                       {formatPrice(r.serviceSnapshot.price, r.serviceSnapshot.priceUnit)} &middot; {formatDate(r.createdAt)}
                     </p>

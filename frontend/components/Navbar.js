@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
+import Logo from '@/components/Logo';
 
 const LINKS = {
   customer: [
@@ -28,6 +29,7 @@ const LINKS = {
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   const links = user ? LINKS[user.role] : [['/services', 'Browse services']];
@@ -38,44 +40,56 @@ export default function Navbar() {
     router.push('/');
   }
 
+  const isActive = (href) => (href === '/admin' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
+  const linkClass = (href) =>
+    `rounded-lg px-3 py-2 text-sm font-medium transition ${isActive(href) ? 'bg-neutral-900/10 text-neutral-900' : 'text-neutral-600 hover:bg-neutral-900/10 hover:text-neutral-900'}`;
+
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="glass-bar sticky top-0 z-20">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="text-xl font-bold text-indigo-600">
-          SkillBridge
+        <Link href="/" aria-label="SkillBridge home">
+          <Logo />
         </Link>
 
         <button
-          className="rounded-md border border-slate-300 px-3 py-1.5 text-sm md:hidden"
+          className="rounded-lg border border-neutral-300 px-3 py-1.5 text-sm font-medium text-neutral-700 hover:bg-neutral-900/10 md:hidden"
           aria-expanded={open}
+          aria-controls="main-nav"
           aria-label="Toggle menu"
           onClick={() => setOpen((o) => !o)}
         >
-          Menu
+          {open ? 'Close' : 'Menu'}
         </button>
 
-        <nav className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-14 z-10 flex-col gap-1 border-b border-slate-200 bg-white p-4 md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:p-0`}>
+        <nav
+          id="main-nav"
+          className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full z-10 flex-col gap-1 glass-strong p-4 shadow-md md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:!border-0 md:!bg-transparent md:!shadow-none md:!backdrop-blur-none md:p-0`}
+        >
           {links.map(([href, label]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)} className="text-sm text-slate-700 hover:text-indigo-600">
+            <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={isActive(href) ? 'page' : undefined} className={linkClass(href)}>
               {label}
             </Link>
           ))}
           {!loading && !user && (
-            <>
-              <Link href="/login" onClick={() => setOpen(false)} className="text-sm text-slate-700 hover:text-indigo-600">
+            <div className="mt-2 flex items-center gap-2 md:mt-0 md:ml-2">
+              <Link href="/login" onClick={() => setOpen(false)} className={linkClass('/login')}>
                 Log in
               </Link>
-              <Link href="/register" onClick={() => setOpen(false)} className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700">
+              <Link href="/register" onClick={() => setOpen(false)} className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-neutral-700">
                 Sign up
               </Link>
-            </>
+            </div>
           )}
           {user && (
-            <div className="flex items-center gap-3 md:ml-2 md:border-l md:border-slate-200 md:pl-4">
-              <span className="text-sm text-slate-500">
-                {user.name} <span className="text-xs">({user.role})</span>
+            <div className="mt-2 flex items-center gap-3 border-t border-neutral-200 pt-3 md:mt-0 md:ml-2 md:border-l md:border-t-0 md:pl-4 md:pt-0">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-900/10 text-sm font-semibold text-neutral-800" aria-hidden="true">
+                {user.name?.charAt(0).toUpperCase()}
               </span>
-              <button onClick={handleLogout} className="text-sm text-slate-700 hover:text-red-600">
+              <span className="text-sm leading-tight">
+                <span className="block font-medium text-neutral-800">{user.name}</span>
+                <span className="block text-xs capitalize text-neutral-500">{user.role}</span>
+              </span>
+              <button onClick={handleLogout} className="ml-auto rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-900/10 hover:text-neutral-900 md:ml-0">
                 Log out
               </button>
             </div>

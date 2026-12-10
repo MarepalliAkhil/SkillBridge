@@ -39,7 +39,7 @@ export default function AdminReviewsPage() {
                   <td className="px-4 py-3 font-medium">{r.service?.title || '(removed)'}</td>
                   <td className="px-4 py-3">{r.customer?.name}</td>
                   <td className="px-4 py-3"><Stars value={r.rating} /></td>
-                  <td className="max-w-xs px-4 py-3 text-slate-600">{r.comment}</td>
+                  <td className="max-w-xs px-4 py-3 text-neutral-600">{r.comment}</td>
                   <td className="px-4 py-3">{formatDate(r.createdAt)}</td>
                   <td className="px-4 py-3 text-right"><Button variant="danger" onClick={() => remove(r)}>Delete</Button></td>
                 </tr>

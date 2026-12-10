@@ -64,7 +64,7 @@ export default function AdminCategoriesPage() {
                 {categories.map((c) => (
                   <tr key={c._id}>
                     <td className="px-4 py-3 font-medium">{c.name}</td>
-                    <td className="px-4 py-3 text-slate-500">{c.slug}</td>
+                    <td className="px-4 py-3 text-neutral-500">{c.slug}</td>
                     <td className="px-4 py-3"><Badge tone={c.isActive ? 'green' : 'slate'}>{c.isActive ? 'Active' : 'Inactive'}</Badge></td>
                     <td className="space-x-2 px-4 py-3 text-right">
                       <Button variant="secondary" onClick={() => run(() => api(`/categories/${c._id}`, { method: 'PATCH', body: { isActive: !c.isActive } }))}>

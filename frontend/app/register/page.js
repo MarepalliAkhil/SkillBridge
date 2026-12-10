@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { homeFor, useAuth } from '@/components/AuthProvider';
+import PasswordInput from '@/components/PasswordInput';
 import { Button, Card, Field, FormError, inputClass } from '@/components/ui';
 
 export default function RegisterPage() {
@@ -46,12 +47,12 @@ export default function RegisterPage() {
             <input id="email" type="email" required autoComplete="email" className={inputClass} value={form.email} onChange={set('email')} />
           </Field>
           <Field label="Password" id="password" hint="At least 8 characters, with a letter and a number.">
-            <input id="password" type="password" required minLength={8} autoComplete="new-password" className={inputClass} value={form.password} onChange={set('password')} />
+            <PasswordInput id="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={set('password')} />
           </Field>
           <Button type="submit" loading={submitting} className="w-full">Sign up</Button>
         </form>
-        <p className="mt-4 text-center text-sm text-slate-600">
-          Already have an account? <Link href="/login" className="text-indigo-600 hover:underline">Log in</Link>
+        <p className="mt-4 text-center text-sm text-neutral-600">
+          Already have an account? <Link href="/login" className="text-neutral-900 hover:underline">Log in</Link>
         </p>
       </Card>
     </div>

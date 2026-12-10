@@ -19,7 +19,7 @@ export default function ApiStatus() {
   }, []);
 
   if (state.loading) {
-    return <p className="text-sm text-slate-500">Checking backend status...</p>;
+    return <p className="text-sm text-neutral-500">Checking backend status...</p>;
   }
   if (state.error) {
     return (

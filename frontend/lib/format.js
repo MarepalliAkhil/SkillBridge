@@ -17,9 +17,9 @@ export function formatDate(value, withTime = false) {
 
 export const STATUS_META = {
   pending: { label: 'Pending', tone: 'amber' },
-  accepted: { label: 'Accepted', tone: 'blue' },
+  accepted: { label: 'Accepted', tone: 'teal' },
   rejected: { label: 'Rejected', tone: 'red' },
-  in_progress: { label: 'In progress', tone: 'indigo' },
+  in_progress: { label: 'In progress', tone: 'dark' },
   completed: { label: 'Completed', tone: 'green' },
   cancelled: { label: 'Cancelled', tone: 'slate' },
 };

@@ -54,7 +54,7 @@ export default function AdminUsersPage() {
                 <tr key={u._id}>
                   <td className="px-4 py-3 font-medium">{u.name}</td>
                   <td className="px-4 py-3">{u.email}</td>
-                  <td className="px-4 py-3"><Badge tone={u.role === 'admin' ? 'indigo' : 'slate'}>{u.role}</Badge></td>
+                  <td className="px-4 py-3"><Badge tone={u.role === 'admin' ? 'dark' : 'slate'}>{u.role}</Badge></td>
                   <td className="px-4 py-3">{formatDate(u.createdAt)}</td>
                   <td className="px-4 py-3"><Badge tone={u.isActive ? 'green' : 'red'}>{u.isActive ? 'Active' : 'Deactivated'}</Badge></td>
                   <td className="px-4 py-3 text-right">

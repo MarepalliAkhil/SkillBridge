@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { homeFor, useAuth } from '@/components/AuthProvider';
+import PasswordInput from '@/components/PasswordInput';
 import { Button, Card, Field, FormError, inputClass } from '@/components/ui';
 
 export default function LoginPage() {
@@ -38,12 +39,12 @@ export default function LoginPage() {
             <input id="email" type="email" required autoComplete="email" className={inputClass} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           </Field>
           <Field label="Password" id="password">
-            <input id="password" type="password" required autoComplete="current-password" className={inputClass} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+            <PasswordInput id="password" required autoComplete="current-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </Field>
           <Button type="submit" loading={submitting} className="w-full">Log in</Button>
         </form>
-        <p className="mt-4 text-center text-sm text-slate-600">
-          New here? <Link href="/register" className="text-indigo-600 hover:underline">Create an account</Link>
+        <p className="mt-4 text-center text-sm text-neutral-600">
+          New here? <Link href="/register" className="text-neutral-900 hover:underline">Create an account</Link>
         </p>
       </Card>
     </div>

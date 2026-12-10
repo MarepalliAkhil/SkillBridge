@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import ServiceCard from '@/components/ServiceCard';
-import { Button, DataState, EmptyState, Field, Pagination, inputClass, PageHeader } from '@/components/ui';
+import { Button, DataState, EmptyState, Field, Pagination, inputClass, PageHeader, SkeletonGrid } from '@/components/ui';
 import { useFetch } from '@/lib/useFetch';
 
 const FILTER_KEYS = ['q', 'category', 'location', 'minPrice', 'maxPrice', 'sort'];
@@ -44,7 +44,7 @@ export default function ServicesBrowser() {
     <div>
       <PageHeader title="Browse services" subtitle="Search and filter professionals offering services." />
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <form onSubmit={apply} className="space-y-4 self-start rounded-lg border border-slate-200 bg-white p-4">
+        <form onSubmit={apply} className="space-y-4 self-start glass rounded-xl p-5 lg:sticky lg:top-20">
           <Field label="Search" id="q">
             <input id="q" className={inputClass} value={form.q} onChange={set('q')} placeholder="Keyword" />
           </Field>
@@ -82,12 +82,12 @@ export default function ServicesBrowser() {
         </form>
 
         <div>
-          <DataState loading={loading} error={error} onRetry={reload}>
+          <DataState loading={loading} error={error} onRetry={reload} skeleton={<SkeletonGrid count={6} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" />}>
             {services.length === 0 ? (
               <EmptyState title="No services match your search" message="Try removing some filters." action={<Button variant="secondary" onClick={reset}>Clear filters</Button>} />
             ) : (
               <>
-                <p className="mb-3 text-sm text-slate-500">{data.pagination.total} service(s) found</p>
+                <p className="mb-3 text-sm text-neutral-500">{data.pagination.total} service(s) found</p>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {services.map((s) => <ServiceCard key={s._id} service={s} />)}
                 </div>
