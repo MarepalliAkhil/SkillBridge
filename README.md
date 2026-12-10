@@ -7,6 +7,13 @@ listings and respond to requests. Administrators moderate users, services, categ
 
 Deliberately simple and rules-based: no AI/ML, no payments, no real-time chat, no file uploads.
 
+## Live demo
+- **App (Vercel):** https://skill-bridge-two-blue.vercel.app
+- **API (Render):** https://skillbridge-api-rdmz.onrender.com (health check: `/api/v1/health`)
+- Demo accounts (seeded with `npm run seed:demo`): customer `karan.mehta@skillbridge-demo.example`, provider
+  `priya.sharma@skillbridge-demo.example`. The demo password is shared in the submission email, not in this repository.
+- The API runs on Render's free tier and sleeps when idle, so the **first request after a pause can take up to a minute**.
+
 ## Features
 - Registration and login for customers and providers (admin accounts are seeded, never self-registered)
 - Role-based access control enforced on the API (and mirrored in the UI)
@@ -122,7 +129,7 @@ _To be added before submission: capture real screenshots from the running app an
 -->
 
 ## Testing
-- `cd backend && npm test` - 95 automated tests (routes, validation, auth, RBAC, state machine, reviews, admin, CORS).
+- `cd backend && npm test` - 96 automated tests (routes, validation, auth, RBAC, state machine, reviews, admin, CORS).
   They run without a database by stubbing the Mongoose models.
 - Test files: `admin.routes.test.js`, `auth.routes.test.js`, `auth.validators.test.js`, `cors.test.js`, `health.test.js`,
   `request.routes.test.js`, `requestStatus.test.js`, `review.test.js`, `seedDemo.test.js`, `service.routes.test.js`,
@@ -131,12 +138,12 @@ _To be added before submission: capture real screenshots from the running app an
 - `TEST_MONGODB_URI` enables an end-to-end test against a real MongoDB (see [docs/TESTING.md](docs/TESTING.md)).
 - Manual checklist: [docs/TESTING.md](docs/TESTING.md).
 
-| Check | Result on developer machine |
+| Check | Result |
 |---|---|
-| `npm test` (backend) | _record your actual result_ |
-| Integration test with MongoDB | _record your actual result_ |
-| `npm run build` (frontend) | _record your actual result_ |
-| Manual workflow checklist | _record your actual result_ |
+| `npm test` (backend, Windows) | 96 tests: 96 pass, 0 fail; the integration test file is skipped without `TEST_MONGODB_URI` |
+| Integration test with MongoDB | Not run (the app itself was exercised end to end against MongoDB Atlas) |
+| `npm run build` (frontend) | Succeeds; the same build runs on Vercel for every deploy |
+| Manual workflow checklist | Run locally against Atlas and again on the deployed site: register/login, request, accept, in progress, complete, review, admin |
 
 ## Known limitations
 No email verification or password reset, payments, chat, notifications or image uploads (image URL only). Free-tier
@@ -147,27 +154,51 @@ Render instances sleep when idle (first request is slow). Full list: [docs/ARCHI
 backend, frontend, tests, documentation). Every module was run against automated tests before moving on; the
 development log is in [docs/AI_ACTIVITY_LOG.md](docs/AI_ACTIVITY_LOG.md). I reviewed the code and can explain it.
 
-**Code0 (VS Code extension)** was used for the documented activities below.
+**Code0 (VS Code extension)** was used for five documented activities. I reviewed each `git diff` and re-ran
+`npm test` myself before committing.
 
-> _Fill in each activity only after you have really done it with Code0. Delete this note and any unused activity._
+### Activity 1 - Remove a test deprecation warning
+- **Task given to Code0:** find why the test run printed a Mongoose warning and fix it without changing behaviour.
+- **How it helped:** it found that three test files used `validateSync()` and rewrote them to `await validate()` with
+  try/catch for the expected-error cases.
+- **What I independently verified:** `npm test` before and after; the warning is gone and the suite still passes.
+- **Outcome:** `user.model.test.js`, `review.test.js`, `seedDemo.test.js` (included in the first push).
 
-### Activity 1 - _title_
-- **Task given to Code0:** _the prompt you used_
-- **How it helped:** _what Code0 produced or explained_
-- **What I independently verified:** _commands run, results, manual checks_
-- **Outcome:** _what changed in the project (files / commit)_
+### Activity 2 - Enforce one open request per service and customer at the database level
+- **Task given to Code0:** the duplicate-request check was a read followed by a write, so two simultaneous requests
+  could both pass. Add a partial unique index and map the duplicate-key error to the existing 409 response.
+- **How it helped:** it added the index on `{ service, customer }` for open statuses, wrapped `Request.create` to
+  turn error code 11000 into the same 409, and added a test for that race.
+- **What I independently verified:** `npm test` (96/96); `git diff` read line by line. My first single large prompt
+  looped for almost five minutes without editing anything and described code that does not exist, so I split the work
+  into three small prompts (model, controller, test), which worked.
+- **Outcome:** commit `94bd22e`.
 
-### Activity 2 - _title_
-- **Task given to Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Outcome:**
+### Activity 3 - GitHub Actions CI
+- **Task given to Code0:** add a CI workflow that runs the backend tests and the frontend build.
+- **How it helped:** it created `.github/workflows/ci.yml` with a backend job (Node 22, `npm ci`, `npm test`) and a
+  frontend job (`npm ci`, `npm run build`), with npm caching and no secrets.
+- **What I independently verified:** I read the workflow and confirmed it needs no secrets. I could not lint the YAML
+  locally, so the Actions tab is the real check.
+- **Outcome:** commit `6f471de`.
 
-### Activity 3 - _title_
-- **Task given to Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Outcome:**
+### Activity 4 - Read-only security review
+- **Task given to Code0:** review the backend for security problems without changing files.
+- **How it helped:** it reported two findings.
+- **What I independently verified:** one finding was a false positive (it claimed no password strength check, but the
+  Zod validator enforces it at the route). The other was valid but low risk (`trust proxy` is hardcoded to 1, which
+  matches a single reverse proxy such as Render). I changed nothing.
+- **Outcome:** no code change; the false positive is a reminder to verify AI claims against the code.
+
+### Activity 5 - Align documentation with reality
+- **Task given to Code0:** make the README and testing guide match the real test count, test files and env variables.
+- **How it helped:** it updated counts, listed the test files and added the `DEMO_PASSWORD` variable.
+- **What I independently verified:** compared every number against `npm test` output.
+- **Outcome:** commit `ad23807`.
+
+**Problems along the way:** Code0 first failed with `API Error: Connection refused` on the Claude provider even though
+my network and DNS were fine; switching its AI provider to OpenRouter fixed it. It also needs an approved plan before
+"coffee mode" starts, which I had misread as a toggle.
 
 ## Documentation
 - [Architecture and design decisions](docs/ARCHITECTURE.md)

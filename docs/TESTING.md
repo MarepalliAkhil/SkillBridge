@@ -5,7 +5,7 @@
 cd backend
 npm test
 ```
-**95 automated tests** run using Node's built-in test runner. **No database required**: Mongoose models are stubbed so the real routes,
+**96 automated tests** run using Node's built-in test runner. **No database required**: Mongoose models are stubbed so the real routes,
 middleware, validation, JWT/cookie handling and business rules run against fake data.
 
 **Test files** (in `backend/tests/`):

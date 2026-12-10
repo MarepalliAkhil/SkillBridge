@@ -78,10 +78,10 @@ export default function HomePage() {
           loading={categories.loading}
           error={categories.error}
           onRetry={categories.reload}
-          skeleton={<SkeletonGrid count={6} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" />}
+          skeleton={<SkeletonGrid count={6} className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7" />}
         >
           {categories.data?.data.categories.length ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               {categories.data.data.categories.map((c) => (
                 <Link
                   key={c._id}

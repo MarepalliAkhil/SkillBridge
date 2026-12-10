@@ -37,3 +37,19 @@ Record of AI-assisted work (Claude Cowork for planning/development; Code0 extens
 - Added a database integration test gated behind `TEST_MONGODB_URI`, plus DEPLOYMENT.md and TESTING.md.
 - Verified in the sandbox: 82 automated backend tests pass; frontend production build succeeds (20 routes); all routes
   respond over `next start`; API proxy works. NOT verified: real MongoDB behaviour, browser interaction with the UI, Windows install.
+
+## Code0 activities (VS Code extension)
+Five activities are described in the README under "AI-Assisted Development Experience": test warning cleanup,
+database-level duplicate-request guard, CI workflow, read-only security review, documentation alignment. Every change
+was reviewed with `git diff` and verified with `npm test` (now 96 tests) before it was committed.
+
+## Deployment
+- Backend on Render (root directory `backend`), frontend on Vercel (root directory `frontend`, `API_PROXY_TARGET` set
+  to the Render URL), database on MongoDB Atlas M0. `CLIENT_ORIGIN` on Render must equal the Vercel URL exactly.
+- First Render deploy failed with `querySrv EBADNAME _mongodb._tcp.<cluster>` because `MONGODB_URI` still held the
+  placeholder text; fixed by setting the real connection string. Login then failed with a CORS error until
+  `CLIENT_ORIGIN` was set to the Vercel URL.
+
+## UI redesign (after deployment)
+Show/hide password field, skeleton loading states, new bridge-arch logo and favicon, original SVG background,
+glassmorphism surfaces, neutral black palette with light-black hover states. Checked with a clean frontend build.
