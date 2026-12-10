@@ -116,17 +116,30 @@ Browser ──► Next.js / React (Vercel) ──/api/* proxy──► Express R
 The frontend is React (Next.js App Router, JavaScript); all UI is built from React components and hooks.
 
 ## Screenshots
-_To be added before submission: capture real screenshots from the running app and save them in `docs/screenshots/`._
+Captured from the deployed app. Demo data comes from `npm run seed:demo`.
 
-<!-- Uncomment once the files exist:
+### Home
 ![Home](docs/screenshots/home.png)
+
+Landing page with a search box, category cards (loaded from the API) and the latest services. Loading shows skeleton
+cards; if the API fails, an error with a retry button is shown instead.
+
+### Browse and filter services
 ![Browse services](docs/screenshots/browse.png)
+
+Public search by keyword, category, location and price range, with sorting and pagination. The filters live in the URL,
+so a filtered view can be shared or reloaded.
+
+### Service detail
 ![Service detail](docs/screenshots/service-detail.png)
-![Request timeline](docs/screenshots/request-timeline.png)
-![Provider requests](docs/screenshots/provider-requests.png)
-![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
+Price, provider profile and reviews. A logged-in customer can send a request from here; guests are asked to log in, and
+providers and admins see that only customers can request.
+
+### Mobile
 ![Mobile view](docs/screenshots/mobile.png)
--->
+
+The layout is responsive: the navigation collapses into a menu and cards stack into a single column.
 
 ## Testing
 - `cd backend && npm test` - 96 automated tests (routes, validation, auth, RBAC, state machine, reviews, admin, CORS).
