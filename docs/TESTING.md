@@ -5,8 +5,26 @@
 cd backend
 npm test
 ```
-Uses Node's built-in test runner. **No database required**: Mongoose models are stubbed so the real routes,
-middleware, validation, JWT/cookie handling and business rules run against fake data. They cover:
+**95 automated tests** run using Node's built-in test runner. **No database required**: Mongoose models are stubbed so the real routes,
+middleware, validation, JWT/cookie handling and business rules run against fake data.
+
+**Test files** (in `backend/tests/`):
+- `admin.routes.test.js` — admin routes: auth/authorization, stats, user/service/review moderation
+- `auth.routes.test.js` — auth routes: register/login/logout/me, cookie flags, deactivated users
+- `auth.validators.test.js` — Zod validation for registration input
+- `cors.test.js` — CORS allow/deny policy
+- `health.test.js` — health endpoints and error handling
+- `request.routes.test.js` — request creation, lifecycle transitions, duplicates
+- `requestStatus.test.js` — status state machine (exhaustive transition checks)
+- `review.test.js` — review creation, rating bounds, aggregation, completed-only rule
+- `seedDemo.test.js` — demo seed data integrity and idempotency
+- `service.routes.test.js` — service CRUD, search filters, ownership, visibility
+- `service.validators.test.js` — Zod validation for service input
+- `user.model.test.js` — User model defaults and validation
+- `utils.test.js` — utility functions (slugify, pagination, regex escaping)
+- `integration.flow.test.js` — end-to-end flow against a real MongoDB (skipped by default)
+
+They cover:
 - Auth: register/login/logout/me, password rules, no admin self-registration, cookie flags, deactivated users, RBAC
 - Services: search filter construction (incl. regex escaping), pagination, ownership checks, mass-assignment protection,
   deactivated-service visibility, provider phone not exposed publicly

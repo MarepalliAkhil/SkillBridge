@@ -93,6 +93,7 @@ duplicated) and it refuses to run when `NODE_ENV=production`. Demo logins: `priy
 | backend/.env | `MONGODB_URI` | MongoDB connection string (required) |
 | backend/.env | `JWT_SECRET`, `JWT_EXPIRES_IN` | Session token signing (secret required) |
 | backend/.env | `CLIENT_ORIGIN` | Comma-separated allowed browser origins (CORS). Must include your frontend URL. |
+| backend/.env | `DEMO_PASSWORD` | Password for all demo accounts created by `npm run seed:demo` |
 | backend/.env | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used only by `npm run seed` |
 | frontend/.env.local | `API_PROXY_TARGET` | Backend URL the frontend proxies `/api/*` to |
 
@@ -121,8 +122,12 @@ _To be added before submission: capture real screenshots from the running app an
 -->
 
 ## Testing
-- `cd backend && npm test` - 82 automated tests (routes, validation, auth, RBAC, state machine, reviews, admin, CORS).
+- `cd backend && npm test` - 95 automated tests (routes, validation, auth, RBAC, state machine, reviews, admin, CORS).
   They run without a database by stubbing the Mongoose models.
+- Test files: `admin.routes.test.js`, `auth.routes.test.js`, `auth.validators.test.js`, `cors.test.js`, `health.test.js`,
+  `request.routes.test.js`, `requestStatus.test.js`, `review.test.js`, `seedDemo.test.js`, `service.routes.test.js`,
+  `service.validators.test.js`, `user.model.test.js`, `utils.test.js`, plus `integration.flow.test.js` (skipped unless
+  `TEST_MONGODB_URI` is set).
 - `TEST_MONGODB_URI` enables an end-to-end test against a real MongoDB (see [docs/TESTING.md](docs/TESTING.md)).
 - Manual checklist: [docs/TESTING.md](docs/TESTING.md).
 
