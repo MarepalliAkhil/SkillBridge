@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    # Job 1: Node 22, runs npm ci and npm test inside backend/
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        # Clones the repository so the job can work on the code.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+        # Installs Node 22 and caches npm dependencies based on backend/package-lock.json.
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: backend
+        # Runs `npm ci` in backend/ for a clean, reproducible install of exact locked versions.
+      - name: Run backend tests
+        run: npm test
+        working-directory: backend
+        # Runs `npm test` in backend/ to execute the Node test suite.
+
+  frontend:
+    runs-on: ubuntu-latest
+    # Job 2: Node 22, runs npm ci and npm run build inside frontend/
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        # Clones the repository so the job can work on the code.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+        # Installs Node 22 and caches npm dependencies based on frontend/package-lock.json.
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+        # Runs `npm ci` in frontend/ for a clean, reproducible install of exact locked versions.
+      - name: Build frontend
+        run: npm run build
+        working-directory: frontend
+        # Runs `npm run build` in frontend/ to verify the Next.js app compiles successfully.
